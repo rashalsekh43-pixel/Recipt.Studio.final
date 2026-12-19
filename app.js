@@ -186,6 +186,8 @@ async function prepareLogo(file) {
   }
 }
 
+const icons=["<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 10a4 4 0 0 1-8 0\"/><path d=\"M3.103 6.034h17.794\"/><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 12h.01\"/><path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\"/><path d=\"M22 13a18.15 18.15 0 0 1-20 0\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z\"/><path d=\"m8.5 8.5 7 7\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12 12 12\"/><path d=\"M20 4 8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8 20 20\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/></svg>","<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/></svg>"];
+const labels="Retail Cafe Printing Studio Freelance Rent Pharmacy Salon Tuition Custom".split(" ");
 function renderPresetChips() {
   els.chips.replaceChildren();
   for (const preset of BUILT_IN_PRESETS) {
@@ -193,7 +195,7 @@ function renderPresetChips() {
     button.type = "button";
     button.className = `preset-chip${activePreset.id === preset.id ? " active" : ""}`;
     button.style.setProperty("--chip-color",preset.accent);
-    button.textContent = `${preset.icon} ${preset.name}`;
+    const i=BUILT_IN_PRESETS.indexOf(preset); button.title=preset.name; button.innerHTML=icons[i]+labels[i];
     button.setAttribute("aria-pressed",String(activePreset.id === preset.id));
     button.addEventListener("click",() => selectPreset(preset.id));
     els.chips.append(button);
@@ -229,6 +231,7 @@ function renderSavedPresets() {
   }
 }
 
+let loading = false;
 function selectPreset(id) {
   activePreset = getPreset(id);
   saveStored(STORAGE.lastPreset,activePreset.id);
@@ -248,7 +251,7 @@ function selectPreset(id) {
   renderCustomFields();
   syncFieldLabels();
   renderHistoryFilter();
-  updateReceipt();
+  loading=true; updateReceipt(); loading=false;
 }
 
 function syncFieldLabels() {
@@ -466,7 +469,7 @@ function updateReceipt() {
     const signature = document.createElement("div"); signature.className = "receipt-signature";
     signature.textContent = getExtraValues().landlordSignature || "Landlord signature"; preview.append(signature);
   }
-  saveCurrentReceipt();
+  if (!loading) saveCurrentReceipt();
 }
 
 function addTotal(parent,label,amount) {
@@ -502,10 +505,11 @@ function saveCurrentReceipt() {
 
 function renderHistory() {
   const filter = els.historyFilter.value || "all";
-  const receipts = history.filter(receipt => filter === "all" || receipt.presetId === filter).sort((a,b)=>b.updatedAt-a.updatedAt);
+  const query=$("#search").value.trim().toLowerCase();
+  const receipts = history.filter(r=>[r.customer,r.receiptNumber,r.business?.businessName,...r.items.map(i=>i.name)].join(" ").toLowerCase().includes(query)).filter(receipt => filter === "all" || receipt.presetId === filter).sort((a,b)=>b.updatedAt-a.updatedAt);
   els.historyList.replaceChildren();
   if (!receipts.length) {
-    const empty = document.createElement("div"); empty.className = "empty-state"; empty.textContent = "No receipts here yet. Create a receipt and it will appear here."; els.historyList.append(empty); return;
+    const empty = document.createElement("div"); empty.className = "empty-state"; empty.textContent = query ? "No matching receipts." : "No receipts found. Edit a receipt to save it here."; els.historyList.append(empty); return;
   }
   for (const receipt of receipts) {
     const card = document.createElement("article"); card.className = "history-card";
@@ -519,7 +523,19 @@ function renderHistory() {
     const actions = document.createElement("div"); actions.className = "history-actions";
     const open = document.createElement("button"); open.type = "button"; open.textContent = "Open"; open.addEventListener("click",()=>openReceipt(receipt.id));
     const remove = document.createElement("button"); remove.type = "button"; remove.className = "delete-history"; remove.textContent = "Delete"; remove.addEventListener("click",()=>deleteReceipt(receipt.id));
-    actions.append(open,remove); card.append(main,amount,actions); els.historyList.append(card);
+    const copy=document.createElement("button");
+    copy.textContent="Duplicate";
+    copy.onclick=()=>{
+      loading=true;
+      openReceipt(receipt.id);
+      loading=false;
+      currentReceiptId=makeId();
+      $("#receiptNumber").value=createReceiptNumber(activePreset);
+      $("#receiptDate").value=localDateTime();
+      updateReceipt();
+      window.scrollTo(0,0);
+    };
+    actions.append(copy,open,remove); card.append(main,amount,actions); els.historyList.append(card);
   }
 }
 
@@ -541,6 +557,7 @@ function openReceipt(id) {
   renderPresetChips(); renderExtraInputs(receipt.extras || {}); renderItems(receipt.items || []);
   renderCustomFields(); syncFieldLabels(); saveBusiness(); saveStored(STORAGE.lastPreset,activePreset.id);
   switchTab("create");
+  window.scrollTo(0,0);
   updateReceipt();
 }
 
@@ -755,6 +772,12 @@ async function downloadReceiptPdf() {
   button.disabled = true;
   try {
     const pdf = await createReceiptPdf();
+    if(window.Android){
+      const reader=new FileReader();
+      reader.onload=()=>Android.savePdf(reader.result.split(",")[1]);
+      reader.readAsDataURL(pdf);
+      return;
+    }
     const url = URL.createObjectURL(pdf);
     const link = document.createElement("a");
     const number = ($("#receiptNumber").value || "receipt").replace(/[^a-z0-9_-]/gi,"-");
@@ -775,6 +798,7 @@ async function downloadReceiptPdf() {
 
 async function shareReceipt() {
   const text = receiptText();
+  if(window.Android) return Android.share(text);
   if (navigator.share) {
     try { await navigator.share({title:"Receipt",text}); }
     catch (error) { if (error.name !== "AbortError") { console.error("Receipt share failed.",error); showMessage("Could not share this receipt."); } }
@@ -829,7 +853,7 @@ $("#savePresetButton").addEventListener("click",saveAsPreset);
 $("#addCustomFieldButton").addEventListener("click",addCustomField);
 $("#historyFilter").addEventListener("change",renderHistory);
 document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>switchTab(button.dataset.tab)));
-$("#printButton").addEventListener("click",()=>window.print());
+$("#printButton").addEventListener("click",()=>window.Android ? Android.printReceipt() : window.print());
 $("#pdfButton").addEventListener("click",downloadReceiptPdf);
 $("#shareButton").addEventListener("click",shareReceipt);
 
@@ -880,288 +904,12 @@ function registerServiceWorker() {
   }));
 }
 
-function finishSplash() {
-  const loader = $("#splashLoader");
-  if (!loader || !document.documentElement.classList.contains("show-splash")) return;
-  window.clearTimeout(window.__receiptSplashFailsafe);
-  const startedAt = Number(document.documentElement.dataset.splashStartedAt) || Date.now();
-  const minimumWait = Math.max(0,600-(Date.now()-startedAt));
-  window.setTimeout(() => {
-    loader.classList.add("is-leaving");
-    window.setTimeout(() => {
-      loader.remove();
-      document.documentElement.classList.remove("show-splash");
-    },400);
-  },minimumWait);
-}
 
 loadBusiness();
 $("#historyCount").textContent = String(history.length);
 const lastPreset = readStored(STORAGE.lastPreset,"retail");
 selectPreset(typeof lastPreset === "string" ? lastPreset : "retail");
-setupInstallPrompt();
-registerServiceWorker();
-finishSplash();
-
-function splitWords(element) {
-  const walker = document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
-  const textNodes = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode);
-  let wordIndex = 0;
-  for (const textNode of textNodes) {
-    const parts = textNode.textContent.split(/(\s+)/);
-    const fragment = document.createDocumentFragment();
-    for (const part of parts) {
-      if (!part) continue;
-      if (/^\s+$/.test(part)) {
-        fragment.append(document.createTextNode(part));
-      } else {
-        const word = document.createElement("span");
-        word.className = "word";
-        word.style.setProperty("--word-index",wordIndex++);
-        word.textContent = part;
-        fragment.append(word);
-      }
-    }
-    textNode.replaceWith(fragment);
-  }
-}
-
-function setupRevealAnimations() {
-  document.querySelectorAll("[data-split]").forEach(splitWords);
-  document.querySelectorAll("[data-rev]").forEach((element,index) => {
-    element.style.setProperty("--d",`${40+(index%9)*8}ms`);
-  });
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll("[data-rev],[data-split]").forEach(element => element.classList.add("is-visible"));
-    return;
-  }
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    }
-  },{threshold:.12});
-  document.querySelectorAll("[data-rev],[data-split]").forEach(element => observer.observe(element));
-}
-
-function fitHeroWordmark() {
-  const heading = document.querySelector(".hero-title");
-  if (!heading) return;
-  heading.style.removeProperty("font-size");
-  const available = heading.clientWidth;
-  const measured = heading.scrollWidth;
-  if (available && measured > available) {
-    const size = Number.parseFloat(getComputedStyle(heading).fontSize);
-    heading.style.fontSize = `${size*(available/measured)*.98}px`;
-  }
-}
-
-const coolingPoints = [1500,1200,900,650,480];
-let motionFramePending = false;
-let lastCurveReading = "";
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const stageElements = [...document.querySelectorAll("[data-stage]")];
-const glowCanvas = document.querySelector(".glow-canvas");
-const curveCanvas = document.querySelector(".curve-canvas");
-const formCanvas = document.querySelector(".form-canvas");
-
-function fitCanvas(canvas) {
-  if (!canvas) return;
-  const rect = canvas.getBoundingClientRect();
-  if (!rect.width || !rect.height) return;
-  const ratio = Math.min(window.devicePixelRatio || 1,2);
-  const width = Math.round(rect.width*ratio);
-  const height = Math.round(rect.height*ratio);
-  if (canvas.width !== width || canvas.height !== height) {
-    canvas.width = width;
-    canvas.height = height;
-  }
-  const context = canvas.getContext("2d");
-  if (context) context.setTransform(ratio,0,0,ratio,0,0);
-}
-
-function stageProgress(stage) {
-  if (prefersReducedMotion.matches) return stage.dataset.stage === "curve" ? 1 : 0;
-  const rect = stage.getBoundingClientRect();
-  return Math.max(0,Math.min(1,-rect.top/(rect.height-window.innerHeight)));
-}
-
-function drawGlow(time,progress) {
-  const context = glowCanvas?.getContext("2d");
-  if (!context) return;
-  const width = glowCanvas.clientWidth;
-  const height = glowCanvas.clientHeight;
-  context.clearRect(0,0,width,height);
-  context.globalCompositeOperation = "screen";
-  const lights = [
-    [.13,.18,.33,.7], [.82,.14,.28,1.2], [.68,.78,.36,2.1],
-    [.25,.81,.3,2.8], [.53,.43,.22,4]
-  ];
-  for (const [originX,originY,size,phase] of lights) {
-    const drift = prefersReducedMotion.matches ? 0 : time*.00012;
-    const x = width*(originX + Math.sin(drift+phase)*.055);
-    const y = height*(originY + Math.cos(drift*.83+phase)*.075);
-    const radius = Math.max(width,height)*size*(.78+progress*.22);
-    const gradient = context.createRadialGradient(x,y,0,x,y,radius);
-    gradient.addColorStop(0,"rgba(228,75,60,.22)");
-    gradient.addColorStop(.42,"rgba(228,75,60,.09)");
-    gradient.addColorStop(1,"rgba(228,75,60,0)");
-    context.fillStyle = gradient;
-    context.fillRect(0,0,width,height);
-  }
-  context.globalCompositeOperation = "source-over";
-}
-
-function curvePoint(progress,width,height) {
-  const scaled = progress*coolingPoints.length;
-  const index = Math.min(Math.floor(scaled),coolingPoints.length-2);
-  const fraction = progress >= (coolingPoints.length-1)/coolingPoints.length ? 1 : scaled-index;
-  const value = coolingPoints[index]+(coolingPoints[index+1]-coolingPoints[index])*fraction;
-  const min = coolingPoints[coolingPoints.length-1];
-  const max = coolingPoints[0];
-  return {
-    x:width*progress,
-    y:height-((value-min)/(max-min))*height,
-    value
-  };
-}
-
-function drawCurve(time,progress) {
-  const context = curveCanvas?.getContext("2d");
-  if (!context) return;
-  const width = curveCanvas.clientWidth;
-  const height = curveCanvas.clientHeight;
-  context.clearRect(0,0,width,height);
-  const left = 12,right = width-12,top = 12,bottom = height-12;
-  const plotWidth = right-left,plotHeight = bottom-top;
-  const pointAt = fraction => {
-    const point = curvePoint(fraction,width,height);
-    return {x:left+(point.x/width)*plotWidth,y:top+(point.y/height)*plotHeight,value:point.value};
-  };
-  context.lineWidth = 1;
-  context.strokeStyle = "rgba(233,237,230,.08)";
-  for (let row=0;row<4;row++) {
-    const y = top+plotHeight*row/3;
-    context.beginPath();context.moveTo(left,y);context.lineTo(right,y);context.stroke();
-  }
-  for (let column=0;column<5;column++) {
-    const x = left+plotWidth*column/4;
-    context.beginPath();context.moveTo(x,top);context.lineTo(x,bottom);context.stroke();
-  }
-  const drawLine = (fraction,lineWidth,color) => {
-    const samples = Math.max(2,Math.ceil(fraction*80));
-    context.beginPath();
-    for (let i=0;i<=samples;i++) {
-      const point = pointAt(fraction*i/samples);
-      if (i===0) context.moveTo(point.x,point.y); else context.lineTo(point.x,point.y);
-    }
-    context.lineWidth = lineWidth;
-    context.lineJoin = "round";
-    context.lineCap = "round";
-    context.strokeStyle = color;
-    context.stroke();
-  };
-  drawLine(1,1,"rgba(233,237,230,.22)");
-  drawLine(progress,2.4,"#e44b3c");
-  const head = pointAt(progress);
-  const pulse = prefersReducedMotion.matches ? 1 : .75+Math.sin(time*.006)*.2;
-  const halo = context.createRadialGradient(head.x,head.y,1,head.x,head.y,17*pulse);
-  halo.addColorStop(0,"rgba(228,75,60,.38)");
-  halo.addColorStop(1,"rgba(228,75,60,0)");
-  context.fillStyle=halo;context.beginPath();context.arc(head.x,head.y,17*pulse,0,Math.PI*2);context.fill();
-  context.fillStyle="#e44b3c";context.beginPath();context.arc(head.x,head.y,3.5,0,Math.PI*2);context.fill();
-  const reading = Math.round(head.value).toLocaleString();
-  if (reading !== lastCurveReading) {
-    lastCurveReading = reading;
-    const output = document.querySelector(".curve-readout-number");
-    if (output) output.textContent = reading;
-  }
-  const activeIndex = Math.min(Math.floor(progress*coolingPoints.length),coolingPoints.length-1);
-  if (activeIndex !== lastProcessIndex) {
-    lastProcessIndex = activeIndex;
-    document.querySelectorAll("[data-process-row]").forEach((row,index) => {
-      row.classList.toggle("is-lit",index<=activeIndex);
-    });
-  }
-}
-
-function drawGatherForms(time) {
-  const context = formCanvas?.getContext("2d");
-  if (!context) return;
-  const width = formCanvas.clientWidth;
-  const height = formCanvas.clientHeight;
-  context.clearRect(0,0,width,height);
-  context.globalCompositeOperation = "screen";
-  const centerX = width*.69;
-  const centerY = height*.49;
-  const baseRadius = Math.min(width,height)*.28;
-  const phase = prefersReducedMotion.matches ? 0 : time*.00045;
-  for (let form=0;form<3;form++) {
-    const radius = baseRadius*(1-form*.2);
-    context.beginPath();
-    for (let step=0;step<=180;step++) {
-      const angle = step/180*Math.PI*2;
-      const wobble = Math.sin(angle*3+phase+form)*.08+Math.sin(angle*5-phase*1.3+form*2)*.045;
-      const r = radius*(1+wobble);
-      const x = centerX+Math.cos(angle)*r*1.1;
-      const y = centerY+Math.sin(angle)*r*.83;
-      if (step===0) context.moveTo(x,y); else context.lineTo(x,y);
-    }
-    context.closePath();
-    const fill = context.createRadialGradient(centerX-radius*.25,centerY-radius*.36,0,centerX,centerY,radius*1.15);
-    fill.addColorStop(0,"rgba(228,75,60,.16)");
-    fill.addColorStop(.68,"rgba(228,75,60,.045)");
-    fill.addColorStop(1,"rgba(228,75,60,0)");
-    context.fillStyle=fill;context.fill();
-    context.strokeStyle="rgba(228,75,60,.34)";context.lineWidth=1;context.stroke();
-  }
-  context.globalCompositeOperation = "source-over";
-}
-
-function updateScrollMotion(time) {
-  motionFramePending = false;
-  let activeAnimatedStage = false;
-  for (const stage of stageElements) {
-    const progress = stageProgress(stage);
-    stage.style.setProperty("--p",progress.toFixed(4));
-    if (stage.dataset.stage === "wipe") {
-      const wipe = Math.min(1,progress*1.2);
-      stage.style.setProperty("--wipe",`${(wipe*100).toFixed(2)}%`);
-      stage.style.setProperty("--wipe-clip",`${(wipe*100).toFixed(2)}%`);
-    }
-    const rect = stage.getBoundingClientRect();
-    const visible = rect.bottom>0 && rect.top<window.innerHeight;
-    if (visible && ["hero","curve","gather"].includes(stage.dataset.stage)) activeAnimatedStage = true;
-    if (visible && stage.dataset.stage === "curve") drawCurve(time,progress);
-    if (visible && stage.dataset.stage === "hero") drawGlow(time,progress);
-    if (visible && stage.dataset.stage === "gather") drawGatherForms(time);
-  }
-  if (activeAnimatedStage && !prefersReducedMotion.matches) {
-    motionFramePending = true;
-    requestAnimationFrame(updateScrollMotion);
-  }
-}
-
-function scheduleScrollMotion() {
-  if (motionFramePending) return;
-  motionFramePending = true;
-  requestAnimationFrame(updateScrollMotion);
-}
-
-function setupScrollChoreography() {
-  setupRevealAnimations();
-  fitHeroWordmark();
-  if (document.fonts?.ready) document.fonts.ready.then(fitHeroWordmark);
-  [glowCanvas,curveCanvas,formCanvas].forEach(fitCanvas);
-  window.addEventListener("scroll",scheduleScrollMotion,{passive:true});
-  window.addEventListener("resize",() => {
-    fitHeroWordmark();
-    [glowCanvas,curveCanvas,formCanvas].forEach(fitCanvas);
-    scheduleScrollMotion();
-  });
-  prefersReducedMotion.addEventListener("change",scheduleScrollMotion);
-  scheduleScrollMotion();
-}
+renderHistory();
+$("#search").oninput=renderHistory;
+if(window.Android) document.body.classList.add("native");
+else {setupInstallPrompt(); registerServiceWorker();}
