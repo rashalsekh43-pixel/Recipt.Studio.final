@@ -415,11 +415,17 @@ function updateReceipt() {
     logo.alt = "Business logo";
     header.append(logo);
   }
-  const business = document.createElement("h2"); business.className = "receipt-business"; business.textContent = form.elements.businessName.value || "Your business";
+  const businessName = form.elements.businessName.value.trim();
+  if (businessName) {
+    const business = document.createElement("h2");
+    business.className = "receipt-business";
+    business.textContent = businessName;
+    header.append(business);
+  }
   const title = document.createElement("div"); title.className = "receipt-title"; title.textContent = activePreset.title;
   const contact = document.createElement("div"); contact.className = "receipt-contact";
   contact.textContent = [form.elements.address.value,form.elements.phone.value].filter(Boolean).join("\n");
-  header.append(business,title,contact); preview.append(header);
+  header.append(title,contact); preview.append(header);
 
   const meta = document.createElement("section"); meta.className = "receipt-section";
   addTextLine(meta,"Receipt",$("#receiptNumber").value);

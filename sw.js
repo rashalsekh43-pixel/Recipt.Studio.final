@@ -1,4 +1,4 @@
-const CACHE_NAME = "receipt-studio-v27";
+const CACHE_NAME = "receipt-studio-v28";
 const APP_FILES = ["./", "./index.html", "./studio.css", "./style.css", "./app.js", "./manifest.json", "./page.html", "./pages.js"];
 
 self.addEventListener("install", event => {
